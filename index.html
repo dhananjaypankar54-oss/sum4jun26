@@ -1,0 +1,99 @@
+<html>
+    <head>
+        <title>
+            Sum Finder App by Kamal Sir
+        </title>
+
+        <style>
+            * { font-size: 50px; text-align: center; font-family: Courier; }
+            body { background-color: honeydew; }
+        </style>
+
+        <script>
+            function find(event)
+            {
+                event.preventDefault();
+
+                let num = document.getElementById("id_num");
+                let msg = document.getElementById("id_msg");
+                let action = document.activeElement.value;
+
+                if (num.value === "")
+                {
+                    alert("number is empty");
+                    msg.textContent = "";
+                    num.focus();
+                    return;
+                }
+
+                let n = parseInt(num.value);
+
+                if (n < 1)
+                {
+                    alert("num shud be 1 or more");
+                    msg.textContent = "";
+                    num.focus();
+                    return;
+                }
+
+                let ans = "";
+
+                if (action === "M1")
+                {
+                    let i = 1, sum = 0;
+
+                    while (i <= n)
+                    {
+                        sum = sum + i;
+                        i++;
+                    }
+
+                    msg.textContent = "Method 1 " + sum;
+                }
+
+                else if (action === "M2")
+                {
+                    let i = 1, sum = 0;
+
+                    do
+                    {
+                        sum = sum + i;
+                        i++;
+                    }
+                    while (i <= n);
+
+                    msg.textContent = "Method 2 " + sum;
+                }
+
+                else if (action === "M3")
+                {
+                    let sum = 0;
+
+                    for (let i = 1; i <= n; i++)
+                    {
+                        sum = sum + i;
+                    }
+
+                    msg.textContent = "Method 3 " + sum;
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        <h1> Sum Finder App </h1>
+
+        <form onsubmit="find(event)">
+            <input type="number" id="id_num"
+                   placeholder="Enter Positive Integer"
+                   style="width:700px;"/>
+            <br/><br/>
+
+            <input type="submit" value="M1"/>
+            <input type="submit" value="M2"/>
+            <input type="submit" value="M3"/>
+        </form>
+
+        <h2 id="id_msg"></h2>
+    </body>
+</html>
